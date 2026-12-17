@@ -22,7 +22,7 @@ class EquipoController extends Controller
     public function validar(ValidarEquiposRequest $request): JsonResponse
     {
         $codigos = collect($request->validated('codigos'))
-            ->map(fn (string $codigo) => strtoupper(trim($codigo))
+            ->map(fn (string $codigo) => strtoupper(trim($codigo)))
             ->filter()
             ->unique()
             ->values();
@@ -40,3 +40,5 @@ class EquipoController extends Controller
             'encontrados' => $encontrados->values(),
             'no_encontrados' => $noEncontrados->values(),
         ]);
+    }
+}
